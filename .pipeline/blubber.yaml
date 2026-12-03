@@ -41,7 +41,8 @@ variants:
     python:
       version: python3
       poetry:
-        version: ==1.7.1
+        version: ==2.5.2
+        only: main
       tox-version: 4.55.1
       requirements:
         - pyproject.toml
@@ -54,7 +55,7 @@ variants:
       insecurely: true
     python:
       poetry:
-        devel: true
+        only: main,dev
     copies:
       - from: local
         source: .
