@@ -248,7 +248,6 @@ BITU_URL = env.str("BITU_URL", default="https://idm.wikimedia.org")
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_I18N = True
-USE_L10N = True
 USE_TZ = True
 
 LOGOUT_REDIRECT_URL = "index"
@@ -266,10 +265,15 @@ STATICFILES_FINDERS = (
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
 )
 # Tests should use django.contrib.staticfiles.storage.StaticFilesStorage.
-STATICFILES_STORAGE = env.str(
-    "STATICFILES_STORAGE",
-    default="whitenoise.storage.CompressedManifestStaticFilesStorage",
-)
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {
+        "BACKEND": env.str(
+            "STATICFILES_STORAGE",
+            default="whitenoise.storage.CompressedManifestStaticFilesStorage",
+        ),
+    },
+}
 WHITENOISE_INDEX_FILE = True
 
 # Honor the 'X-Forwarded-Proto' header for request.is_secure()

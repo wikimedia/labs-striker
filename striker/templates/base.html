@@ -71,7 +71,12 @@
               <a class="dropdown-toggle" aria-expanded="false" aria-haspopup="true" role="button" data-toggle="dropdown" href="{% url 'profile:nojs' %}">{{ user }} <span class="caret"></span></a>
               <ul class="dropdown-menu">
                   <li><a href="{% url 'profile:accounts' %}">{% bootstrap_icon "cog" %} {% trans "Settings" %}</a></li>
-                  <li><a href="{% url 'labsauth:logout' %}">{% bootstrap_icon "log-out" %} {% trans "Logout" %}</a></li>
+                  <li>
+                    <form method="post" action="{% url 'labsauth:logout' %}">
+                      {% csrf_token %}
+                      <button type="submit" class="striker-dropdown-button">{% bootstrap_icon "log-out" %} {% trans "Logout" %}</button>
+                    </form>
+                  </li>
               </ul>
             </li>
             {% else %}

@@ -3,7 +3,7 @@ set -euxo pipefail
 
 # XXX: The [ -x ... ] test in docker-entrypoint.sh seems to think all *.sh
 # scripts are executable for currently unknown reasons.
-. /docker-entrypoint.sh
+. /usr/local/bin/docker-entrypoint.sh
 SOCKET="$(mysql_get_config 'socket' 'mysqld')"
 
 striker_create_db() {

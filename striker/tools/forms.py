@@ -168,6 +168,7 @@ class ProjectCreateForm(forms.Form):
             "details page."
         ),
         required=False,
+        assume_scheme="https",
     )
 
     def clean_project_name(self):
@@ -454,6 +455,12 @@ class ToolCreateForm(forms.Form):
         return name
 
 
+class LdapModelSelect2Multiple(autocomplete.ModelSelect2Multiple):
+    # dal 4 orders selections with a Case expression, which django-ldapdb can't sort by.
+    def filter_choices_to_render(self, selected_choices):
+        self.choices.queryset = self.choices.queryset.filter(pk__in=selected_choices)
+
+
 class MaintainerChoiceField(forms.ModelMultipleChoiceField):
     def label_from_instance(self, obj):
         return obj.cn
@@ -463,13 +470,13 @@ class MaintainerChoiceField(forms.ModelMultipleChoiceField):
 class MaintainersForm(forms.Form):
     maintainers = MaintainerChoiceField(
         queryset=Maintainer.objects_no_os.none(),
-        widget=autocomplete.ModelSelect2Multiple(
+        widget=LdapModelSelect2Multiple(
             url="tools:api:maintainer",
         ),
     )
     tools = forms.ModelMultipleChoiceField(
         queryset=ToolUser.objects.none(),
-        widget=autocomplete.ModelSelect2Multiple(
+        widget=LdapModelSelect2Multiple(
             url="tools:api:tooluser",
         ),
         help_text=_(

@@ -29,25 +29,25 @@ classifiers = [
 
 [tool.poetry.dependencies]
 python = "^3.11"
-cffi = ">=1.15.0,<2"
-cryptography = "^45"
-django = "^4.2"
+cffi = ">=2,<3"
+cryptography = "^51"
+django = "~5.2"
 django-auth-ldap = "^5.2"
-django-autocomplete-light = ">=3.3.5,<4"
-django-bootstrap3 = "^25.1"
+django-autocomplete-light = ">=4.0.3,<5"
+django-bootstrap3 = "^25.2"
 django-csp = "^4.0"
-django-environ = "^0.12.0"
-django-formtools = ">=2.3,<3"
+django-environ = "^0.13.0"
+django-formtools = ">=2.6.1,<3"
 django-ipware = "^7.0"
 packaging = ">=26,<27"
 # v2.0, https://github.com/django-ldapdb/django-ldapdb/issues/215
 django-ldapdb = {git = "https://github.com/django-ldapdb/django-ldapdb.git", rev = "eb9503c85cd230f45765ec8fcd9fc21dbc81ce4c"}
 django-log-request-id = ">=2.0.0,<3"
-django-notifications-hq = ">=1.7.0,<2"
+django-notifications-hq = {git = "https://github.com/django-notifications/django-notifications.git", rev = "4c44bcea2504d9a3fcd26366b232a13732a08f2a"}
 django-parsley = ">=0.7,<1"
 django-ratelimit-backend = {git = "https://github.com/supertassu/django-ratelimit-backend.git", rev = "61bcc2f7fac85df7d8ba96b5cfda416c98141949"}
-django-reversion = ">=5.0.0,<6"
-django-reversion-compare = "^0.18.1"
+django-reversion = ">=6.2.0,<7"
+django-reversion-compare = "^0.19.0"
 mwclient = "^0.11"
 mwoauth = "^0.4"
 mysqlclient = ">=2.1.0,<3"
