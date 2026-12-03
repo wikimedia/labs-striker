@@ -1,7 +1,7 @@
 # syntax=docker-registry.wikimedia.org/repos/releng/blubber/buildkit:v1.8.0
 version: v4
 
-base: docker-registry.wikimedia.org/python3-bookworm:latest
+base: docker-registry.wikimedia.org/python3-trixie:latest
 
 runs:
   environment:
@@ -33,7 +33,7 @@ variants:
         - default-libmysqlclient-dev
         - gettext
         - git
-        - libldap2-dev
+        - libldap-dev
         - libsasl2-dev
         - pkgconf
         - python3-dev
