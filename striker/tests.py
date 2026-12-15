@@ -23,3 +23,8 @@ def test_e400(client):
     response = client.get("/e400")
     assert response.status_code == 400
     assert b"400 Bad Request" in response.content
+
+
+def test_pages_carry_the_content_security_policy(client):
+    response = client.get("/auth/login/")
+    assert "default-src 'none'" in response["Content-Security-Policy"]

@@ -24,6 +24,7 @@ import os
 import django_auth_ldap.config
 import environ
 import ldap
+from csp.constants import NONE, SELF, UNSAFE_INLINE
 
 STRIKER_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(STRIKER_DIR)
@@ -132,6 +133,7 @@ DEBUG = env.bool("DJANGO_DEBUG", default=False)
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["*"])
 INSTALLED_APPS = (
     "bootstrap3",
+    "csp",
     "dal",
     "dal_select2",
     "django.contrib.admin",
@@ -298,26 +300,30 @@ SECURE_BROWSER_XSS_FILTER = True
 
 # == Content-Security-Policy ==
 # https://django-csp.readthedocs.io/en/latest/configuration.html
-CSP_DEFAULT_SRC = ["'none'"]  # Use a whitelist only approach
-CSP_SCRIPT_SRC = ["'self'", "'unsafe-inline'"]
-CSP_IMG_SRC = ["'self'", "data:"]
-CSP_OBJECT_SRC = ["'none'"]
-CSP_MEDIA_SRC = ["'none'"]
-CSP_FONT_SRC = ["'self'"]
-CSP_CONNECT_SRC = ["'self'"]
-CSP_STYLE_SRC = ["'self'"]
-CSP_BASE_URI = ["'none'"]
-CSP_FRAME_ANCESTORS = ["'none'"]
-CSP_FRAME_SRC = ["'none'"]
-CSP_FORM_ACTION = ["'self'"]
-CSP_SANDBOX = [
-    "allow-forms",
-    "allow-same-origin",
-    "allow-scripts",
-    "allow-top-navigation",
-]
-CSP_REPORT_URI = "/csp-report"
-CSP_WORKER_SRC = ["'none'"]
+CONTENT_SECURITY_POLICY = {
+    "DIRECTIVES": {
+        "default-src": [NONE],
+        "script-src": [SELF, UNSAFE_INLINE],
+        "img-src": [SELF, "data:"],
+        "object-src": [NONE],
+        "media-src": [NONE],
+        "font-src": [SELF],
+        "connect-src": [SELF],
+        "style-src": [SELF],
+        "base-uri": [NONE],
+        "frame-ancestors": [NONE],
+        "frame-src": [NONE],
+        "form-action": [SELF],
+        "sandbox": [
+            "allow-forms",
+            "allow-same-origin",
+            "allow-scripts",
+            "allow-top-navigation",
+        ],
+        "report-uri": "/csp-report",
+        "worker-src": [NONE],
+    },
+}
 
 # == Referrer-Policy settings ==
 REFERRER_POLICY = "strict-origin-when-cross-origin"

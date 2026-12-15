@@ -84,7 +84,7 @@ def csp_report(req):
             # plugins that inject CSS/JS into all pages).
             return resp
 
-        logger.info("Content Security Policy violation: %s", raw_report)
+        logger.warning("Content Security Policy violation: %s", raw_report)
     return resp
 
 
