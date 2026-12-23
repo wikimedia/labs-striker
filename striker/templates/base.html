@@ -4,6 +4,7 @@
 {% load notifications_tags %}
 {% load static %}
 {% load banner %}
+{% load deployment %}
 {% load vite %}
 <!DOCTYPE html>
 <html>
@@ -126,7 +127,7 @@
         </ul>
       </div>
       <div>
-        <p>Code licensed <a href="https://phabricator.wikimedia.org/diffusion/LSTR/browse/master/LICENSE" class="striker-link" rel="license">GPLv3+</a>, docs <a href="https://creativecommons.org/licenses/by-sa/3.0/" class="striker-link" rel="license">CC BY-SA 3.0</a>.
+        <p>Code licensed <a href="https://phabricator.wikimedia.org/diffusion/LSTR/browse/master/LICENSE" class="striker-link" rel="license">GPLv3+</a>, docs <a href="https://creativecommons.org/licenses/by-sa/3.0/" class="striker-link" rel="license">CC BY-SA 3.0</a>. {% deployed_commit %}
         </div>
       </div>
     </footer>

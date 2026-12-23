@@ -28,3 +28,17 @@ def test_e400(client):
 def test_pages_carry_the_content_security_policy(client):
     response = client.get("/auth/login/")
     assert "default-src 'none'" in response["Content-Security-Policy"]
+
+
+def test_footer_links_the_deployed_commit(client, settings):
+    settings.GIT_HEAD = "640c2ff053793219674fac8954fad67780b4d2e2"
+    content = client.get("/auth/login/").content.decode()
+    assert (
+        'Running <a href="https://gerrit.wikimedia.org/r/plugins/gitiles/labs/striker/+/'
+        '640c2ff053793219674fac8954fad67780b4d2e2" class="striker-link">640c2ff0</a>.'
+    ) in content
+
+
+def test_footer_omits_a_head_that_is_not_a_commit(client, settings):
+    settings.GIT_HEAD = "ref: refs/heads/main"
+    assert "Running" not in client.get("/auth/login/").content.decode()

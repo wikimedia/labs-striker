@@ -20,6 +20,7 @@
 
 import logging
 import os
+from pathlib import Path
 
 import django_auth_ldap.config
 import environ
@@ -484,6 +485,10 @@ NOTIFICATIONS_USE_JSONFIELD = True
 
 # == Site branding ==
 SITE_ENVIRONMENT_BANNER = env.str("SITE_ENVIRONMENT_BANNER", default="")
+try:
+    GIT_HEAD = Path(BASE_DIR, ".git", "HEAD").read_text().strip()
+except OSError:
+    GIT_HEAD = ""
 
 # == Feature flags ==
 FEATURE_ACCOUNT_CREATE = env.bool("FEATURE_ACCOUNT_CREATE", default=True)

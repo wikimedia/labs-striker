@@ -4,11 +4,13 @@
 # Conditionally include things we know we want in the container
 !.eslintignore
 !.eslintrc.json
-# Copy .git/refs/heads/* into the container
+
+# Copy .git/HEAD (but nothing else under .git) into the container
+# so that we can display the deployed commit (see GIT_HEAD).
 !.git
 .git/*
 !.git/HEAD
-!.git/refs/heads/*
+
 !.pipeline
 !.stylelintrc.json
 !Gruntfile.js
