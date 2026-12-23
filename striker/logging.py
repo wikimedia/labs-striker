@@ -17,6 +17,8 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with Striker.  If not, see <http://www.gnu.org/licenses/>.
+from datetime import UTC, datetime
+
 import logstash
 
 
@@ -29,6 +31,16 @@ class CeeFormatter(logstash.LogstashFormatterVersion1):
     """
 
     def format(self, record):
-        return "@cee: {}".format(
-            super(CeeFormatter, self).format(record).decode("utf-8")
+        return "@cee: {}".format(super().format(record).decode("utf-8"))
+
+    @classmethod
+    def format_timestamp(cls, time):
+        # python-logstash uses datetime.utcfromtimestamp even in its latest release,
+        # but utcfromtimestamp is deprecated since Python 3.12.
+        # We override it here to avoid triggering a logging loop of DeprecationWarning.
+        timestamp = datetime.fromtimestamp(time, UTC)
+        return (
+            timestamp.strftime("%Y-%m-%dT%H:%M:%S")
+            + f".{timestamp.microsecond // 1000:03d}"
+            + "Z"
         )
